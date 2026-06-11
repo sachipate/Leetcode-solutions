@@ -1,24 +1,25 @@
-#include<iostream>
-using namespace std;
-int main()
-{
-    int n;
-    cin>>n;
-    int num=0,a=0;
-    int b=n;
-    while(n!=0)
+class Solution {
+public:
+    bool isPalindrome(int x) {
+    long long num=0,a=0;
+    int b=x;
+    if(x<0)
     {
-        a=n%10;
-        n=n/10;
+        return false;
+    }
+    while(x!=0)
+    {
+        a=x%10;
+        x=x/10;
         num=num*10+a;
     }
     if(b==num)
     {
-        cout<<"true";
+        return true;
     }
     else
     {
-        cout<<"false";
+        return false;
     }
-    return 0;
-}
+    }
+};
