@@ -1,15 +1,17 @@
-#include<iostream>
-using namespace std;
-int main()
-{
-    int n,num=0,a=0;
-    cin>>n;
-    while(n>0)
+class Solution {
+public:
+    int reverse(int x) {
+    long long num=0,a=0;
+    while(x!=0)
     {
-        a=n%10;
-        n=n/10;
+        a=x%10;
+        x=x/10;
         num=num*10+a;
+        if(num>INT_MAX || num<INT_MIN)
+        {
+            return 0;
+        }
     }
-    cout<<num;
-    return 0;
-}
+    return num;
+    }
+};

@@ -1,34 +1,20 @@
-#include<iostream>
-using namespace std;
-int main()
-{
-    int n, t, a=0, b=0;
-    cin>>t;
-    while(t--)
-    {
-        cin>>n;
-        for(int a=n; a>0; a--)
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        int n = nums.size();
+        vector<int> ans;
+        for(int i=0; i<n; i++)
         {
-            b=n-a;
-            if(b%12!=0)
+            for(int j=i+1;j<n;j++)
             {
-                return -1;
-            }
-            int o = a;
-            int reversed=0;
-            while (a > 0) 
-            {
-                int digit = n % 10;             
-                int reversed = reversed * 10 + digit; 
-                a=a/10;                  
-            }
-            if(o!=reversed)
-            {
-                return -1;
+                if(nums[i]+nums[j]==target)
+                {
+                    ans.push_back(i);
+                    ans.push_back(j);
+                    return ans;
+                }
             }
         }
-
+         return ans;
     }
-    cout<<a<<" "<<b<<endl;
-    return 0;
-}
+};
